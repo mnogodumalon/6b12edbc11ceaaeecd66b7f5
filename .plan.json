@@ -1,0 +1,244 @@
+{
+  "version": 1,
+  "language": "de",
+  "understanding": {
+    "summary": "Bürger melden über eine öffentliche, barrierefreie Seite Lärm- oder Geruchsbelästigungen aus dem Industriegebiet in drei Schritten: Was (Art, Zeitpunkt sekundengenau, Stärke 1 bis 5 als Optionsfelder, Lärmquelle bei Lärm bzw. Geruchsart bei Geruch als Pflicht), Wo (Ort auf der Karte, Beschreibung) und Wer (Name und E-Mail freiwillig). Im selben Formular kann man sich für den Umwelt-Newsletter eintragen, der eine eigene Liste bleibt. Öffentlich gibt es eine Karte aller Meldungen der letzten 30 Tage mit Art, Zeitpunkt und Stärke, ohne Namen. Im Amt läuft die Karte auf einem großen Bildschirm.",
+    "outside_users": [
+      {
+        "who": "Bürgerinnen und Bürger",
+        "does": "melden Lärm- oder Geruchsbelästigungen in drei Schritten und können sich für den Newsletter eintragen"
+      }
+    ],
+    "roles": [
+      "Mitarbeitende im Umweltamt"
+    ],
+    "main_tasks": [
+      "Beschwerden prüfen und mit Messstationen abgleichen",
+      "Karte der Meldungen im Amt beobachten",
+      "Newsletter-Anmeldungen verwalten"
+    ],
+    "platform_roles": [
+      {
+        "persona": "Mitarbeitende im Umweltamt",
+        "role": "datenverarbeitung",
+        "apps": [
+          "beschwerden_laerm_und_geruch",
+          "umwelt_newsletter"
+        ]
+      }
+    ],
+    "wish_kind": "plain",
+    "wish_signals": []
+  },
+  "flows": [],
+  "public_pages": [
+    {
+      "slug": "beschwerde-melden",
+      "purpose": "Bürgerinnen und Bürger melden Lärm- oder Geruchsbelästigungen barrierefrei in drei Schritten: Was (Art, Zeitpunkt sekundengenau, Stärke 1 bis 5 als Optionsfelder nebeneinander, Lärmquelle bei Lärm bzw. Geruchsart bei Geruch), Wo (Ort auf der Karte, Beschreibung), Wer (Name und E-Mail freiwillig, Newsletter-Eintrag optional). Öffentlich zeigt die Seite die Karte aller Meldungen der letzten 30 Tage mit Art, Zeitpunkt und Stärke, ohne Namen. Verständliche Fehlermeldungen, Bedienung nur mit Tastatur, gut lesbar im dunklen Modus.",
+      "designed": false,
+      "publish": true,
+      "lists": [
+        {
+          "entity": "beschwerden_laerm_und_geruch",
+          "columns": [
+            "art",
+            "zeitpunkt",
+            "zeitpunkt_sekunden",
+            "staerke",
+            "ort"
+          ],
+          "filter": {
+            "mode": "all",
+            "conditions": [
+              {
+                "field": "zeitpunkt",
+                "op": "gte",
+                "value": {
+                  "rel": "today",
+                  "days": -30
+                }
+              }
+            ]
+          },
+          "max_records": null
+        }
+      ],
+      "creates": [
+        {
+          "entity": "beschwerden_laerm_und_geruch",
+          "fields": {
+            "art": "user",
+            "zeitpunkt": "user",
+            "zeitpunkt_sekunden": "user",
+            "staerke": "user",
+            "laermquelle": "user",
+            "geruchsart": "user",
+            "ort": "user",
+            "beschreibung": "user",
+            "vorname": "user",
+            "nachname": "user",
+            "email": "user",
+            "newsletter_wunsch": "user"
+          },
+          "fixed": {},
+          "multiple": false,
+          "show_when": [
+            {
+              "field": "laermquelle",
+              "when": "art",
+              "values": [
+                "laerm"
+              ],
+              "op": "in",
+              "unheld": ""
+            },
+            {
+              "field": "geruchsart",
+              "when": "art",
+              "values": [
+                "geruch"
+              ],
+              "op": "in",
+              "unheld": ""
+            }
+          ],
+          "previews": [],
+          "derived": []
+        },
+        {
+          "entity": "umwelt_newsletter",
+          "fields": {
+            "email": "user",
+            "einwilligung": "user"
+          },
+          "fixed": {},
+          "multiple": false,
+          "show_when": [
+            {
+              "field": "email",
+              "when": "beschwerden_laerm_und_geruch.newsletter_wunsch",
+              "values": [
+                "true"
+              ],
+              "op": "in",
+              "unheld": "`email` is required by the structure — the platform demands it on every send, so the page asks it always"
+            },
+            {
+              "field": "einwilligung",
+              "when": "beschwerden_laerm_und_geruch.newsletter_wunsch",
+              "values": [
+                "true"
+              ],
+              "op": "in",
+              "unheld": "`einwilligung` is required by the structure — the platform demands it on every send, so the page asks it always"
+            }
+          ],
+          "previews": [],
+          "derived": []
+        }
+      ],
+      "visitor_fields": [],
+      "page_sets": [],
+      "record_key": {},
+      "editable": {},
+      "edit_own": false,
+      "link_param": null,
+      "door_per_record": null,
+      "vote": null,
+      "entry": null,
+      "brief": "# Public page `beschwerde-melden`\nBürgerinnen und Bürger melden Lärm- oder Geruchsbelästigungen barrierefrei in drei Schritten: Was (Art, Zeitpunkt sekundengenau, Stärke 1 bis 5 als Optionsfelder nebeneinander, Lärmquelle bei Lärm bzw. Geruchsart bei Geruch), Wo (Ort auf der Karte, Beschreibung), Wer (Name und E-Mail freiwillig, Newsletter-Eintrag optional). Öffentlich zeigt die Seite die Karte aller Meldungen der letzten 30 Tage mit Art, Zeitpunkt und Stärke, ohne Namen. Verständliche Fehlermeldungen, Bedienung nur mit Tastatur, gut lesbar im dunklen Modus.\n\n## Lists (declare exactly these in the surface)\n- `beschwerden_laerm_und_geruch`: columns `art`, `zeitpunkt`, `zeitpunkt_sekunden`, `staerke`, `ort`, filter {\"mode\": \"all\", \"conditions\": [{\"field\": \"zeitpunkt\", \"op\": \"gte\", \"value\": {\"rel\": \"today\", \"days\": -30}}]}\n\n## Creates (declare exactly these in the surface)\n- `beschwerden_laerm_und_geruch`: visitor fields `art`, `zeitpunkt`, `zeitpunkt_sekunden`, `staerke`, `laermquelle`, `geruchsart`, `ort`, `beschreibung`, `vorname`, `nachname`, `email`, `newsletter_wunsch`\n- `umwelt_newsletter`: visitor fields `email`, `einwilligung`\n\n## One row per submission, one winner\n- `beschwerden_laerm_und_geruch`: ONE row per SUBMISSION — one send creates one record per option, so the row is neither the record (EF-46: nine rows for three people) nor the typed name (EF-43: two people with the same name became one row). The group key is the page's own device field; without one, the same name within a few seconds of `createdAt` is one send. Use the layer: `submissionsOf(beschwerden_laerm_und_geruch, { names: ['vorname', 'nachname'] })` from `@/lib/journey` — `s.label` carries a time suffix when another send has the same name, `s.records` are the answers, and every stored record counts once in the sums (the smoke serves two sends: two records one second apart with the same key, one more of the same name two days earlier — it expects two rows).\n- A „most popular“/„best“ mark is exactly ONE option: `topOne(items, [most yes, then most maybe], earliest date)` from `@/lib/journey`, compared by id — never `count === Math.max(...)` (EF-44: a tie marked two dates).\n- Every button a thumb presses (a vote cell, a chip) is at least 44 px high: `min-h-11` (K8).\n\n## Availability — mechanical, write nothing for it\nA picker (`useRecordSearch`) never offers a record another record already takes (a booked slot) — the layer leaves it out. To SHOW booked periods, call `useOccupancy(port, '<entity>')` and hand `blocked` to AvailabilityRangePicker; the integration gives the page exactly that read (dates or the reference, never who booked). Never declare a list of bookings with names or contacts to work availability out yourself.\n\nPublish: never from here — every page starts as a draft; the owner publishes it under Verwaltung → Öffentliche Seiten after the build (the plan wishes it published)\n"
+    }
+  ],
+  "tools": [
+    {
+      "id": "anmeldezeitpunkt-setzen",
+      "purpose": "Schreibt beim Anlegen einer Newsletter-Anmeldung den Zeitpunkt der Anmeldung aus der Serveruhr ins Feld Angemeldet am. Die öffentliche Seite sendet keinen Zeitpunkt."
+    },
+    {
+      "id": "newsletter-doppelt-entfernen",
+      "purpose": "Läuft beim Anlegen einer Newsletter-Anmeldung. Gibt es bereits eine frühere Anmeldung mit derselben E-Mail-Adresse, wird die spätere gelöscht. Die frühere Anmeldung bleibt unverändert."
+    },
+    {
+      "id": "umwelt-newsletter-einwilligung-pruefen",
+      "purpose": "Leert die E-Mail in umwelt_newsletter, wenn „Ich willige in den Erhalt des Newsletters ein“ nicht gesetzt ist (Datenschutz)"
+    }
+  ],
+  "covered_by_platform": [
+    {
+      "wish": "Newsletter-Liste einsehen und exportieren",
+      "feature": "csv_json_export"
+    },
+    {
+      "wish": "Beschwerden suchen und filtern",
+      "feature": "search_filter"
+    }
+  ],
+  "ownership": {
+    "umwelt_newsletter": {
+      "angemeldet_am": "tool:anmeldezeitpunkt-setzen",
+      "einwilligung": "tool:newsletter-doppelt-entfernen"
+    }
+  },
+  "dashboard": {
+    "focus": [
+      "Karte aller Beschwerden der letzten 30 Tage auf großem Bildschirm",
+      "Neueste Beschwerden mit Art, Zeitpunkt und Stärke",
+      "Anzahl je Art und Stärke"
+    ],
+    "hints": [
+      "Beschwerden mit Stärke 4 und 5 hervorheben",
+      "Karte im Vollbild ohne Menü, regelmäßig aktualisiert"
+    ],
+    "views": [
+      {
+        "route": "karte-grossbildschirm",
+        "label": {
+          "de": "Karte im Amt",
+          "en": "Map for the office screen"
+        },
+        "purpose": "Zeigt die Karte aller Beschwerden der letzten 30 Tage auf dem großen Bildschirm im Amt, ohne Menü und ohne Namen der Meldenden.",
+        "bare": true,
+        "live_seconds": 30,
+        "reads": [
+          {
+            "entity": "beschwerden_laerm_und_geruch",
+            "columns": [
+              "art",
+              "zeitpunkt",
+              "zeitpunkt_sekunden",
+              "staerke",
+              "ort",
+              "laermquelle",
+              "geruchsart"
+            ],
+            "filter": {
+              "mode": "all",
+              "conditions": [
+                {
+                  "field": "zeitpunkt",
+                  "op": "gte",
+                  "value": {
+                    "rel": "today",
+                    "days": -30
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "contract": [
+          "Zeigt alle Beschwerden der letzten 30 Tage als Markierungen auf der Karte, Lärm und Geruch unterscheidbar nach Farbe und Symbol.",
+          "Jede Markierung nennt Art, Zeitpunkt mit Sekunden und Stärke von 1 bis 5; Stärke 4 und 5 sind deutlich hervorgehoben.",
+          "Zeigt nie Vorname, Nachname oder E-Mail-Adresse der Meldenden.",
+          "Aktualisiert sich alle 30 Sekunden von selbst; ohne Beschwerden in den letzten 30 Tagen erscheint der Hinweis „Keine Meldungen in den letzten 30 Tagen“.",
+          "Ist auch im dunklen Modus der Plattform gut lesbar, mit großer Schrift für den Bildschirm im Raum."
+        ],
+        "shows_marked": "",
+        "edits": [],
+        "compose": []
+      }
+    ],
+    "writes": [],
+    "wishes": []
+  }
+}

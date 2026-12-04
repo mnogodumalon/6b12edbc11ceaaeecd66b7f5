@@ -1,0 +1,23 @@
+{
+  "pages": {
+    "en": {
+      "Geruch": "Odor",
+      "In den letzten 30 Tagen gab es keine Meldungen aus dem Industriegebiet.": "No reports from the industrial area in the last 30 days.",
+      "Karte im Vollbild": "Full-screen map",
+      "Keine Meldungen in den letzten 30 Tagen.": "No reports in the last 30 days.",
+      "Lärm": "Noise",
+      "Meldung erfassen": "Submit report",
+      "Meldungen nach Stärke": "Reports by severity",
+      "Neueste Beschwerden": "Latest complaints",
+      "Neueste Newsletter-Anmeldungen": "Latest newsletter sign-ups",
+      "Noch keine Anmeldungen zum Newsletter.": "No newsletter sign-ups yet.",
+      "Stärke": "Severity",
+      "Stärke 4–5": "Severity 4–5",
+      "Stärke {0}": "Severity {0}",
+      "Zuletzt gemeldet: {0} — keine Meldung mit Stärke 4 oder 5.": "Last reported: {0} — no report with severity 4 or 5.",
+      "Zuletzt gemeldet: {0} — {1} mit Stärke 4 oder 5.": "Last reported: {0} — {1} with severity 4 or 5.",
+      "{0} · Stärke {1}": "{0} · Severity {1}"
+    }
+  },
+  "v": 1
+}

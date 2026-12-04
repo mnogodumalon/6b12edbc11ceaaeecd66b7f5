@@ -1,0 +1,18 @@
+{
+  "entities": {
+    "Umwelt-Newsletter": {
+      "placeholders_set": 4,
+      "defaults_keys": [],
+      "computed_keys": [],
+      "reason": "Keine Formeln, da es reine Stammdaten ohne numerische Berechnung sind; das Anmeldedatum erhält heute als Standard."
+    },
+    "Beschwerden Lärm und Geruch": {
+      "placeholders_set": 8,
+      "defaults_keys": [
+        "zeitpunkt"
+      ],
+      "computed_keys": [],
+      "reason": "Keine Formeln, da das Formular nur Meldungsdaten ohne numerische Berechnung enthält."
+    }
+  }
+}
