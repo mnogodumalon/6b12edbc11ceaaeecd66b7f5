@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "pages": [
+    {
+      "slug": "beschwerde-melden",
+      "component": "BeschwerdeMelden",
+      "title": "Lärm oder Geruch melden",
+      "endpoints": [
+        {
+          "entity": "beschwerden_laerm_und_geruch",
+          "op": "list",
+          "fields": [
+            "art",
+            "zeitpunkt",
+            "zeitpunkt_sekunden",
+            "staerke",
+            "ort"
+          ],
+          "scope": "r.v_zeitpunkt >= now() - days(30)",
+          "scope_description": "zeigt nur Meldungen der letzten 30 Tage, ohne Namen",
+          "max_records": 500
+        },
+        {
+          "entity": "beschwerden_laerm_und_geruch",
+          "op": "create",
+          "fields": [
+            "art",
+            "zeitpunkt",
+            "zeitpunkt_sekunden",
+            "staerke",
+            "laermquelle",
+            "geruchsart",
+            "ort",
+            "beschreibung",
+            "vorname",
+            "nachname",
+            "email",
+            "newsletter_wunsch"
+          ]
+        },
+        {
+          "entity": "umwelt_newsletter",
+          "op": "create",
+          "fields": [
+            "email",
+            "einwilligung"
+          ]
+        }
+      ]
+    }
+  ]
+}
